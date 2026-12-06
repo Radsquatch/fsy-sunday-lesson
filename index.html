@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1B436E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FSY Lesson">
+  <meta name="description" content="Monthly Sunday lesson guide and teach packs for For the Strength of Youth: A Guide for Making Choices.">
+  <title>FSY Sunday Lesson</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B436E'/%3E%3Cpath d='M18 18h12c3.5 0 6 1.5 7.5 4 1.5-2.5 4-4 7.5-4h1c1.1 0 2 .9 2 2v24c0 1.1-.9 2-2 2h-2c-3.5 0-6 1.2-7.5 3.5-1.5-2.3-4-3.5-7.5-3.5H18c-1.1 0-2-.9-2-2V20c0-1.1.9-2 2-2z' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cline x1='32' y1='22' x2='32' y2='49' stroke='%23F4C562' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --surface-warm: #FDF9F0;
+      --surface-tint: #EEF4FA;
+      --surface-challenge: #EFF7F4;
+      --border: #D4DCE6;
+      --border-strong: #9EB1C7;
+      --text: #111827;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --primary: #1B436E;
+      --primary-hover: #133152;
+      --accent: #145C4B;
+      --accent-hover: #0E4538;
+      --gold-bg: #FEF3D6;
+      --gold-border: #D99B26;
+      --gold-text: #7A4A00;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 8px rgba(17, 24, 39, 0.06);
+      --max-width: 720px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid #D97706;
+      outline-offset: 2px;
+    }
+
+    /* Header & Top Navigation */
+    .app-header {
+      background: var(--primary);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.14);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 9px;
+      text-align: center;
+      min-height: 46px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab[aria-current="page"] {
+      background: #FFFFFF;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    .nav-tab:not([aria-current="page"]):hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Main Container */
+    .app-main {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      flex: 1;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 26px 22px;
+      border-top: 6px solid var(--primary);
+    }
+
+    .date-line {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .part-pill {
+      display: inline-block;
+      background: var(--gold-bg);
+      color: var(--gold-text);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 6vw, 2.35rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 22px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .hero-spacer {
+      height: 14px;
+    }
+
+    /* Buttons */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-decoration: none;
+      border: 2px solid transparent;
+      text-align: center;
+      line-height: 1.25;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-teach {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-teach:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-tint);
+    }
+
+    .btn-compact {
+      min-height: 50px;
+      padding: 11px 16px;
+      font-size: 1rem;
+      flex: 1 1 190px;
+    }
+
+    .btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Home Footer Line */
+    .next-lesson-bar {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .next-lesson-bar strong {
+      color: var(--text);
+    }
+
+    /* Back Bar */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 16px;
+      min-height: 48px;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .back-btn:hover {
+      background: var(--surface-tint);
+    }
+
+    .back-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Screen Headings */
+    .screen-heading {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 5vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .screen-lead {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    /* All Lessons — Chapter List */
+    .chapter-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chapter-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      color: var(--text);
+      min-height: 68px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .chapter-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-tint);
+    }
+
+    .chapter-btn.is-today {
+      border: 2.5px solid var(--gold-border);
+      background: var(--surface-warm);
+    }
+
+    .chapter-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--surface-tint);
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chapter-btn.is-today .chapter-num {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .chapter-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chapter-top-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .chapter-month {
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .chapter-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-today {
+      background: var(--gold-bg);
+      color: var(--gold-text);
+      border: 1px solid var(--gold-border);
+    }
+
+    .badge-pack {
+      background: var(--surface-challenge);
+      color: var(--accent);
+      border: 1px solid #9AD0C1;
+    }
+
+    .chevron {
+      width: 22px;
+      height: 22px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Chapter Parts View */
+    .parts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .part-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .part-card.is-today {
+      border: 2.5px solid var(--gold-border);
+      background: var(--surface-warm);
+    }
+
+    .part-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .part-label {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .part-days {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .part-pack-title {
+      margin: 0 0 16px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .part-no-subtitle {
+      margin-bottom: 14px;
+    }
+
+    /* Teach Pack Screen */
+    .teach-header {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .teach-kicker {
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    .teach-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      line-height: 1.25;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .teach-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tp-section {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .tp-label {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .tp-body {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    /* Discussion Questions */
+    .question-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: q-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .question-list li {
+      counter-increment: q-counter;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .question-list li::before {
+      content: counter(q-counter);
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Key Scriptures */
+    .scripture-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .scripture-item {
+      padding: 14px 16px;
+      background: var(--surface-tint);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .scripture-ref {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .scripture-note {
+      display: block;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    /* Quote Card */
+    .tp-quote-card {
+      background: var(--surface-warm);
+      border: 2px solid var(--gold-border);
+      padding: 28px 24px;
+    }
+
+    .tp-quote-card .tp-label {
+      color: var(--gold-text);
+    }
+
+    .quote-text {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: clamp(1.45rem, 4.8vw, 1.95rem);
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quote-attr {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gold-text);
+    }
+
+    /* Video Pick */
+    .video-title {
+      margin: 0 0 16px;
+      font-size: 1.16rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .video-btn {
+      width: 100%;
+    }
+
+    /* Weekly Challenge */
+    .tp-challenge {
+      background: var(--surface-challenge);
+      border: 2px solid #76B8A5;
+    }
+
+    .tp-challenge .tp-label {
+      color: var(--accent);
+    }
+
+    /* Utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (min-width: 560px) {
+      .app-main {
+        padding: 28px 24px 48px;
+      }
+
+      .hero-card {
+        padding: 32px 28px;
+      }
+
+      .tp-section {
+        padding: 26px 26px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        font-size: 15px;
+      }
+
+      .app-header,
+      .back-btn,
+      .btn {
+        display: none !important;
+      }
+
+      .card,
+      .tp-section,
+      .teach-header {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <button type="button" class="brand-title" id="brand-home-btn" aria-label="FSY Sunday Lesson Home">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span>FSY Sunday Lesson</span>
+        </button>
+        <span class="brand-sub">For the Strength of Youth</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button type="button" class="nav-tab" id="tab-home">Today</button>
+        <button type="button" class="nav-tab" id="tab-lessons">All Lessons</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main" id="app" tabindex="-1"></main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+       * LESSON DATA
+       * 12 chapters mapped to January (1) through December (12).
+       * ===================================================================== */
+      const FSY_BASE_URL = "https://www.churchofjesuschrist.org/study/manual/for-the-strength-of-youth/";
+
+      const CHAPTERS = [
+        { number: 1,  month: "January",   title: "God's plan is for you",                                              slug: "01-gods-plan-for-you" },
+        { number: 2,  month: "February",  title: "God wants to communicate with you",                                  slug: "02-god-wants-to-communicate-with-you" },
+        { number: 3,  month: "March",     title: "You can help with God's work",                                       slug: "03-you-can-help-with-gods-work" },
+        { number: 4,  month: "April",     title: "Jesus Christ will help you",                                         slug: "04-jesus-christ-will-help-you" },
+        { number: 5,  month: "May",       title: "Walk in God's light",                                                slug: "05-walk-in-gods-light" },
+        { number: 6,  month: "June",      title: "Love God, love your neighbor",                                       slug: "06-love-god-love-your-neighbor" },
+        { number: 7,  month: "July",      title: "Ordinances and covenants give you access to God's blessings",        slug: "07-ordinances-and-covenants-give-you-access-to-gods-blessings" },
+        { number: 8,  month: "August",    title: "Temple ordinances and covenants give you greater access to God's blessings", slug: "08-temple-ordinances-and-covenants" },
+        { number: 9,  month: "September", title: "You are blessed by priesthood keys and authority",                   slug: "09-you-are-blessed-by-priesthood" },
+        { number: 10, month: "October",   title: "Your body is sacred",                                                slug: "10-your-body-is-sacred" },
+        { number: 11, month: "November",  title: "Truth will make you free",                                           slug: "11-truth-will-make-you-free" },
+        { number: 12, month: "December",  title: "Jesus Christ brings joy",                                            slug: "12-jesus-christ-brings-joy" }
+      ];
+
+      const PARTS = [
+        { number: 1, daysLabel: "Days 1–7" },
+        { number: 2, daysLabel: "Days 8–14" },
+        { number: 3, daysLabel: "Days 15–21" },
+        { number: 4, daysLabel: "Days 22–end of month" }
+      ];
+
+      /* =====================================================================
+       * TEACH PACK DATA
+       * Keyed by [chapterNumber][partNumber] for easy expansion.
+       * To add teach packs for another chapter, add a new chapter key (1-11)
+       * with part keys (1-4) matching the structure below.
+       * ===================================================================== */
+      const TEACH_PACKS = {
+        12: {
+          1: {
+            title: "Study the Chapter: Joy Is Real, Even When Life Is Hard",
+            opener: "Ask: \"What's the difference between being happy and having joy?\" Scenario: two boys get the same bad news — a broken phone, a lost game, a cancelled trip. One is wrecked for a week; the other is bummed but steady. What's the second boy standing on that the first one isn't?",
+            questions: [
+              "Is it really possible to have joy, even when life is hard? When have you seen someone prove it?",
+              "What joyful things do you find in the gospel of Jesus Christ?",
+              "Read Doctrine and Covenants 101:36 together. The Lord says \"in this world your joy is not full, but in me your joy is full.\" What does \"full\" joy mean, and why can't the world supply it?",
+              "Pick one eternal truth from the chapter. What question do you honestly have about it?"
+            ],
+            scriptures: [
+              {
+                ref: "Doctrine and Covenants 101:36",
+                note: "Joy is full in Christ, not in circumstances."
+              },
+              {
+                ref: "2 Nephi 2:25",
+                note: "\"Men are, that they might have joy.\" Joy is the purpose, not a bonus."
+              },
+              {
+                ref: "John 16:33",
+                note: "\"Be of good cheer; I have overcome the world.\""
+              }
+            ],
+            quote: {
+              text: "\"Adam fell that men might be; and men are, that they might have joy.\"",
+              attribution: "— 2 Nephi 2:25"
+            },
+            video: {
+              title: "President Russell M. Nelson, \"Joy and Spiritual Survival\" (October 2016 general conference).",
+              url: "https://www.churchofjesuschrist.org/study/general-conference/2016/10/joy-and-spiritual-survival?lang=eng",
+              buttonText: "Open Talk on ChurchofJesusChrist.org"
+            },
+            challenge: "Every day this week, catch one moment of joy and say out loud what caused it — bonus if it had anything to do with the Savior."
+          },
+          2: {
+            title: "Learn More About Trusting Jesus Christ",
+            opener: "Set the scene: It's 3 a.m., you're in a boat in a storm, and Jesus is walking on the water toward you. He says one word: \"Come.\" Ask: \"What do you do — and be honest?\" Then read the story.",
+            questions: [
+              "Read Matthew 14:25-33. How did Peter show his faith? At what exact moment did he start to sink, and what changed?",
+              "What do you know about Jesus Christ that makes Him worthy of your trust — not just belief that He exists, but trust?",
+              "Read Mark 5:21-42. What role did faith play in these miracles? What miracles, large or small, have you seen from exercising faith?",
+              "Read 2 Corinthians 12:7-10. What if the miracle you hope for doesn't happen, or doesn't happen yet? How do you show faith then?"
+            ],
+            scriptures: [
+              {
+                ref: "Matthew 14:25-33",
+                note: "Peter walks, doubts, sinks, and is caught. Faith and doubt in the same person, same minute."
+              },
+              {
+                ref: "Mark 5:21-42",
+                note: "A desperate father and a sick woman; faith reaches out before the miracle shows up."
+              },
+              {
+                ref: "2 Corinthians 12:7-10",
+                note: "Paul's thorn never left; grace was the answer instead."
+              }
+            ],
+            quote: {
+              text: "\"In the world ye shall have tribulation: but be of good cheer; I have overcome the world.\"",
+              attribution: "— John 16:33"
+            },
+            video: {
+              title: "\"Trust in the Lord\" — 2022 youth theme song video (Strive to Be).",
+              url: "https://www.churchofjesuschrist.org/media/video/2022-01-0002-trust-in-the-lord-music-video?lang=eng",
+              buttonText: "Watch Video on ChurchofJesusChrist.org"
+            },
+            challenge: "Pick one thing you're worried about. Pray about it every day this week, and act on one prompting you get — however small."
+          },
+          3: {
+            title: "Learn More About Hope",
+            opener: "Tell it briefly: Adam and Eve get expelled from the Garden — the worst day in human history, everything lost. Then Eve says she's glad it happened (Moses 5:11). Ask: \"How can someone be hopeful on the worst day of their life? What did she know that we forget?\"",
+            questions: [
+              "Are faith and hope the same thing? Read Alma 32:21, Ether 12:4, and Moroni 7:40-48, then write your own one-sentence definition of each.",
+              "Read Moses 5:6-11. Why were Adam and Eve hopeful for the future, right after losing Eden?",
+              "What do the Savior and His gospel inspire you to hope for — specifically, not generally?",
+              "Read Romans 15:4 and Jacob 4:6. How does studying the scriptures make hope brighter (2 Nephi 31:20)? Which scripture brings you hope?"
+            ],
+            scriptures: [
+              {
+                ref: "Ether 12:4",
+                note: "Hope is \"an anchor to the souls of men.\" Anchors don't stop storms; they stop drifting."
+              },
+              {
+                ref: "Moroni 7:40-41",
+                note: "What you shall hope for: Christ, and the hope of His glory."
+              },
+              {
+                ref: "Doctrine and Covenants 98:3",
+                note: "\"All things wherewith you have been afflicted shall work together for your good.\""
+              }
+            ],
+            quote: {
+              text: "\"Now the God of hope fill you with all joy and peace in believing.\"",
+              attribution: "— Romans 15:13"
+            },
+            video: {
+              title: "Elder Dieter F. Uchtdorf, \"The Infinite Power of Hope\" (October 2008 general conference).",
+              url: "https://www.churchofjesuschrist.org/study/general-conference/2008/10/the-infinite-power-of-hope?lang=eng",
+              buttonText: "Open Talk on ChurchofJesusChrist.org"
+            },
+            challenge: "Find one scripture that gives you hope. Write it on a card or set it as your phone wallpaper. Bring it next week ready to share."
+          },
+          4: {
+            title: "Becoming a Covenant Son of God",
+            opener: "Set the scene from 3 Nephi 1: It's the night before the sign of Christ's birth. The unbelievers have set a day to kill all the believers if the sign doesn't come. Nephi is \"exceedingly sorrowful.\" Ask: \"What would you be feeling that night?\" Then read what the Lord said to him.",
+            questions: [
+              "Read 3 Nephi 1:6-14. What reasons did Nephi have to be sorrowful? What reasons did the Lord give him to \"be of good cheer\"? Which list is longer in your life right now?",
+              "What truths or blessings in the gospel bring you joy — name them specifically.",
+              "Read Matthew 1:18-25 and 2:13-15 (Joseph). List Joseph's Christlike traits. Why would those traits matter for the man chosen to raise the Son of God?",
+              "What work has God given you to do — at home, at school, in this quorum? When has joining the Savior in His work brought you joy?"
+            ],
+            scriptures: [
+              {
+                ref: "3 Nephi 1:13",
+                note: "\"Lift up your head and be of good cheer.\" Spoken the night before everything changed."
+              },
+              {
+                ref: "Matthew 1:19",
+                note: "Joseph was \"a just man.\" Quiet, steady, obedient — before he understood the whole plan."
+              },
+              {
+                ref: "Mosiah 2:41",
+                note: "\"Consider on the blessed and happy state of those that keep the commandments of God.\""
+              }
+            ],
+            quote: {
+              text: "\"Lift up your head and be of good cheer.\"",
+              attribution: "— 3 Nephi 1:13"
+            },
+            video: {
+              title: "\"The Christ Child\" (2019) — the Church's 17-minute Nativity film.",
+              url: "https://www.churchofjesuschrist.org/study/video/christmas-message-list/2019-09-0050-the-christ-child-a-nativity-story-lighttheworld?lang=eng",
+              buttonText: "Watch Film on ChurchofJesusChrist.org"
+            },
+            challenge: "Do one act of service this week without being asked and without being thanked — then notice what it does to your joy."
+          }
+        }
+      };
+
+      /* =====================================================================
+       * HELPERS
+       * ===================================================================== */
+      function getChapter(num) {
+        return CHAPTERS[num - 1] || CHAPTERS[0];
+      }
+
+      function getChapterUrl(chapter) {
+        return FSY_BASE_URL + chapter.slug + "?lang=eng";
+      }
+
+      function getTeachPack(chapterNum, partNum) {
+        if (TEACH_PACKS[chapterNum] && TEACH_PACKS[chapterNum][partNum]) {
+          return TEACH_PACKS[chapterNum][partNum];
+        }
+        return null;
+      }
+
+      function chapterHasTeachPacks(chapterNum) {
+        return Boolean(TEACH_PACKS[chapterNum] && Object.keys(TEACH_PACKS[chapterNum]).length > 0);
+      }
+
+      function getLessonForDate(date) {
+        const chapter = date.getMonth() + 1;
+        const day = date.getDate();
+        let part;
+        if (day <= 7) {
+          part = 1;
+        } else if (day <= 14) {
+          part = 2;
+        } else if (day <= 21) {
+          part = 3;
+        } else {
+          part = 4;
+        }
+        return { chapter: chapter, part: part };
+      }
+
+      function formatLongDate(date) {
+        try {
+          return date.toLocaleDateString(undefined, {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+          });
+        } catch (e) {
+          return date.toDateString();
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      const ICONS = {
+        book: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+        teach: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" stroke-width="2"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+        play: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2"/><path d="M10 8.5L16 12l-6 3.5v-7Z" fill="currentColor"/></svg>',
+        back: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        chevron: '<svg class="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      };
+
+      /* =====================================================================
+       * ROUTING & STATE (in-memory + URL hash only; zero user data stored)
+       * ===================================================================== */
+      const appEl = document.getElementById("app");
+      const tabHome = document.getElementById("tab-home");
+      const tabLessons = document.getElementById("tab-lessons");
+      const brandHomeBtn = document.getElementById("brand-home-btn");
+
+      let lastNonTeachRoute = "home";
+
+      function parseHash() {
+        const raw = (window.location.hash || "").replace(/^#/, "");
+        if (!raw || raw === "home") {
+          return { screen: "home" };
+        }
+        if (raw === "lessons") {
+          return { screen: "lessons" };
+        }
+        const chapterMatch = raw.match(/^chapter-(\d+)$/);
+        if (chapterMatch) {
+          const ch = parseInt(chapterMatch[1], 10);
+          if (ch >= 1 && ch <= 12) {
+            return { screen: "chapter", chapter: ch };
+          }
+        }
+        const teachMatch = raw.match(/^teach-(\d+)-(\d+)$/);
+        if (teachMatch) {
+          const ch = parseInt(teachMatch[1], 10);
+          const pt = parseInt(teachMatch[2], 10);
+          if (ch >= 1 && ch <= 12 && pt >= 1 && pt <= 4 && getTeachPack(ch, pt)) {
+            return { screen: "teach", chapter: ch, part: pt };
+          }
+        }
+        return { screen: "home" };
+      }
+
+      function navigate(hash) {
+        if (window.location.hash === "#" + hash) {
+          render();
+        } else {
+          window.location.hash = hash;
+        }
+      }
+
+      /* =====================================================================
+       * RENDERERS
+       * ===================================================================== */
+      function renderHome() {
+        const today = new Date();
+        const current = getLessonForDate(today);
+        const chapter = getChapter(current.chapter);
+        const pack = getTeachPack(current.chapter, current.part);
+
+        const nextWeekDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
+        const next = getLessonForDate(nextWeekDate);
+
+        const teachButtonHtml = pack
+          ? '<button type="button" class="btn btn-teach" data-open-teach="' + chapter.number + '-' + current.part + '">' +
+              ICONS.teach +
+              '<span>Teach Pack</span>' +
+            '</button>'
+          : "";
+
+        const subtitleHtml = pack
+          ? '<p class="hero-subtitle">' + escapeHtml(pack.title) + '</p>'
+          : '<div class="hero-spacer"></div>';
+
+        appEl.innerHTML =
+          '<section class="card hero-card" aria-labelledby="today-lesson-heading">' +
+            '<p class="date-line">' + escapeHtml(formatLongDate(today)) + '</p>' +
+            '<div class="part-pill">Part ' + current.part + ' of 4</div>' +
+            '<h1 class="hero-title" id="today-lesson-heading">Chapter ' + chapter.number + ' — ' + escapeHtml(chapter.title) + '</h1>' +
+            subtitleHtml +
+            '<div class="btn-stack">' +
+              teachButtonHtml +
+              '<a class="btn btn-primary" href="' + escapeHtml(getChapterUrl(chapter)) + '" target="_blank" rel="noopener noreferrer">' +
+                ICONS.book +
+                '<span>Open in Gospel Library</span>' +
+              '</a>' +
+            '</div>' +
+          '</section>' +
+          '<p class="next-lesson-bar">Next lesson: <strong>Chapter ' + next.chapter + ', Part ' + next.part + '</strong></p>';
+
+        lastNonTeachRoute = "home";
+      }
+
+      function renderAllLessons() {
+        const today = new Date();
+        const current = getLessonForDate(today);
+
+        const itemsHtml = CHAPTERS.map(function (ch) {
+          const isToday = ch.number === current.chapter;
+          const hasPack = chapterHasTeachPacks(ch.number);
+          const todayBadge = isToday ? '<span class="badge badge-today">This Month</span>' : "";
+          const packBadge = hasPack ? '<span class="badge badge-pack">Teach Packs</span>' : "";
+
+          return (
+            '<li>' +
+              '<button type="button" class="chapter-btn' + (isToday ? ' is-today' : '') + '" data-open-chapter="' + ch.number + '">' +
+                '<span class="chapter-num" aria-hidden="true">' + ch.number + '</span>' +
+                '<span class="chapter-meta">' +
+                  '<span class="chapter-top-row">' +
+                    '<span class="chapter-month">' + escapeHtml(ch.month) + ' · Chapter ' + ch.number + '</span>' +
+                    todayBadge +
+                    packBadge +
+                  '</span>' +
+                  '<span class="chapter-name">' + escapeHtml(ch.title) + '</span>' +
+                '</span>' +
+                ICONS.chevron +
+              '</button>' +
+            '</li>'
+          );
+        }).join("");
+
+        appEl.innerHTML =
+          '<section aria-labelledby="all-lessons-heading">' +
+            '<h1 class="screen-heading" id="all-lessons-heading">All 12 Chapters</h1>' +
+            '<p class="screen-lead">One chapter each month, taught in four Sunday parts.</p>' +
+            '<ol class="chapter-list">' + itemsHtml + '</ol>' +
+          '</section>';
+
+        lastNonTeachRoute = "lessons";
+      }
+
+      function renderChapter(chapterNum) {
+        const today = new Date();
+        const current = getLessonForDate(today);
+        const chapter = getChapter(chapterNum);
+        const chapterUrl = getChapterUrl(chapter);
+
+        const partsHtml = PARTS.map(function (pt) {
+          const isTodayPart = (chapter.number === current.chapter && pt.number === current.part);
+          const pack = getTeachPack(chapter.number, pt.number);
+
+          const todayBadge = isTodayPart
+            ? '<span class="badge badge-today">Current Lesson</span>'
+            : "";
+
+          const titleHtml = pack
+            ? '<p class="part-pack-title">' + escapeHtml(pack.title) + '</p>'
+            : '<div class="part-no-subtitle"></div>';
+
+          const teachBtnHtml = pack
+            ? '<button type="button" class="btn btn-teach btn-compact" data-open-teach="' + chapter.number + '-' + pt.number + '">' +
+                ICONS.teach +
+                '<span>Teach Pack</span>' +
+              '</button>'
+            : "";
+
+          return (
+            '<article class="part-card' + (isTodayPart ? ' is-today' : '') + '">' +
+              '<div class="part-header">' +
+                '<h2 class="part-label">Part ' + pt.number + ' of 4</h2>' +
+                '<div>' + todayBadge + ' <span class="part-days">' + escapeHtml(pt.daysLabel) + '</span></div>' +
+              '</div>' +
+              titleHtml +
+              '<div class="btn-row">' +
+                teachBtnHtml +
+                '<a class="btn btn-outline btn-compact" href="' + escapeHtml(chapterUrl) + '" target="_blank" rel="noopener noreferrer">' +
+                  ICONS.book +
+                  '<span>Open in Gospel Library</span>' +
+                '</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        appEl.innerHTML =
+          '<button type="button" class="back-btn" data-go="lessons">' +
+            ICONS.back +
+            '<span>All Lessons</span>' +
+          '</button>' +
+          '<section aria-labelledby="chapter-heading">' +
+            '<h1 class="screen-heading" id="chapter-heading">Chapter ' + chapter.number + ' — ' + escapeHtml(chapter.title) + '</h1>' +
+            '<p class="screen-lead">' + escapeHtml(chapter.month) + ' · Four Sunday Parts</p>' +
+            '<div class="parts-list">' + partsHtml + '</div>' +
+          '</section>';
+
+        lastNonTeachRoute = "chapter-" + chapter.number;
+      }
+
+      function renderTeachPack(chapterNum, partNum) {
+        const chapter = getChapter(chapterNum);
+        const pack = getTeachPack(chapterNum, partNum);
+        if (!pack) {
+          navigate("chapter-" + chapterNum);
+          return;
+        }
+
+        const backTarget = lastNonTeachRoute || ("chapter-" + chapterNum);
+        const backLabel = backTarget === "home"
+          ? "Today's Lesson"
+          : "Chapter " + chapterNum;
+
+        const questionsHtml = pack.questions.map(function (q) {
+          return '<li><span>' + escapeHtml(q) + '</span></li>';
+        }).join("");
+
+        const scripturesHtml = pack.scriptures.map(function (s) {
+          return (
+            '<li class="scripture-item">' +
+              '<span class="scripture-ref">' + escapeHtml(s.ref) + '</span>' +
+              '<span class="scripture-note">' + escapeHtml(s.note) + '</span>' +
+            '</li>'
+          );
+        }).join("");
+
+        appEl.innerHTML =
+          '<button type="button" class="back-btn" data-go="' + escapeHtml(backTarget) + '">' +
+            ICONS.back +
+            '<span>Back to ' + escapeHtml(backLabel) + '</span>' +
+          '</button>' +
+          '<header class="teach-header">' +
+            '<p class="teach-kicker">Chapter ' + chapter.number + ' — ' + escapeHtml(chapter.title) + ' · Part ' + partNum + ' of 4</p>' +
+            '<h1 class="teach-title">' + escapeHtml(pack.title) + '</h1>' +
+          '</header>' +
+          '<div class="teach-sections">' +
+            '<section class="tp-section" aria-labelledby="sec-opener">' +
+              '<h2 class="tp-label" id="sec-opener">Opener</h2>' +
+              '<p class="tp-body">' + escapeHtml(pack.opener) + '</p>' +
+            '</section>' +
+            '<section class="tp-section" aria-labelledby="sec-questions">' +
+              '<h2 class="tp-label" id="sec-questions">Discussion Questions</h2>' +
+              '<ol class="question-list">' + questionsHtml + '</ol>' +
+            '</section>' +
+            '<section class="tp-section" aria-labelledby="sec-scriptures">' +
+              '<h2 class="tp-label" id="sec-scriptures">Key Scriptures</h2>' +
+              '<ul class="scripture-list">' + scripturesHtml + '</ul>' +
+            '</section>' +
+            '<section class="tp-section tp-quote-card" aria-labelledby="sec-quote">' +
+              '<h2 class="tp-label" id="sec-quote">Quote Card</h2>' +
+              '<blockquote class="quote-text">' + escapeHtml(pack.quote.text) + '</blockquote>' +
+              '<p class="quote-attr">' + escapeHtml(pack.quote.attribution) + '</p>' +
+            '</section>' +
+            '<section class="tp-section" aria-labelledby="sec-video">' +
+              '<h2 class="tp-label" id="sec-video">Video Pick</h2>' +
+              '<p class="video-title">' + escapeHtml(pack.video.title) + '</p>' +
+              '<a class="btn btn-primary video-btn" href="' + escapeHtml(pack.video.url) + '" target="_blank" rel="noopener noreferrer">' +
+                ICONS.play +
+                '<span>' + escapeHtml(pack.video.buttonText || "Open on ChurchofJesusChrist.org") + '</span>' +
+              '</a>' +
+            '</section>' +
+            '<section class="tp-section tp-challenge" aria-labelledby="sec-challenge">' +
+              '<h2 class="tp-label" id="sec-challenge">Weekly Challenge</h2>' +
+              '<p class="tp-body">' + escapeHtml(pack.challenge) + '</p>' +
+            '</section>' +
+          '</div>';
+      }
+
+      function updateTabs(screen) {
+        if (screen === "home") {
+          tabHome.setAttribute("aria-current", "page");
+          tabLessons.removeAttribute("aria-current");
+        } else if (screen === "lessons" || screen === "chapter") {
+          tabLessons.setAttribute("aria-current", "page");
+          tabHome.removeAttribute("aria-current");
+        } else {
+          if (lastNonTeachRoute === "home") {
+            tabHome.setAttribute("aria-current", "page");
+            tabLessons.removeAttribute("aria-current");
+          } else {
+            tabLessons.setAttribute("aria-current", "page");
+            tabHome.removeAttribute("aria-current");
+          }
+        }
+      }
+
+      function render() {
+        const route = parseHash();
+        updateTabs(route.screen);
+
+        if (route.screen === "home") {
+          renderHome();
+        } else if (route.screen === "lessons") {
+          renderAllLessons();
+        } else if (route.screen === "chapter") {
+          renderChapter(route.chapter);
+        } else if (route.screen === "teach") {
+          renderTeachPack(route.chapter, route.part);
+        }
+
+        window.scrollTo(0, 0);
+      }
+
+      /* =====================================================================
+       * EVENT WIRING
+       * ===================================================================== */
+      tabHome.addEventListener("click", function () {
+        navigate("home");
+      });
+
+      tabLessons.addEventListener("click", function () {
+        navigate("lessons");
+      });
+
+      brandHomeBtn.addEventListener("click", function () {
+        navigate("home");
+      });
+
+      appEl.addEventListener("click", function (event) {
+        const teachBtn = event.target.closest("[data-open-teach]");
+        if (teachBtn) {
+          navigate("teach-" + teachBtn.getAttribute("data-open-teach"));
+          return;
+        }
+        const chapterBtn = event.target.closest("[data-open-chapter]");
+        if (chapterBtn) {
+          navigate("chapter-" + chapterBtn.getAttribute("data-open-chapter"));
+          return;
+        }
+        const goBtn = event.target.closest("[data-go]");
+        if (goBtn) {
+          navigate(goBtn.getAttribute("data-go"));
+        }
+      });
+
+      window.addEventListener("hashchange", render);
+
+      /* Initial load */
+      render();
+    })();
+  </script>
+</body>
+</html>
