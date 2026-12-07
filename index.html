@@ -545,6 +545,13 @@
       gap: 16px;
     }
 
+    .teach-main,
+    .teach-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     .tp-section {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -715,6 +722,210 @@
       }
     }
 
+    /* =====================================================================
+     * DESKTOP MODE (900px and wider)
+     * ===================================================================== */
+    @media (min-width: 900px) {
+      :root {
+        --max-width: 1100px;
+      }
+
+      body {
+        font-size: 20px;
+      }
+
+      .header-inner {
+        padding: 14px 32px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand-row {
+        gap: 16px;
+      }
+
+      .brand-title {
+        font-size: 1.35rem;
+      }
+
+      .brand-sub {
+        font-size: 0.92rem;
+      }
+
+      .nav-tabs {
+        min-width: 290px;
+      }
+
+      .app-main {
+        padding: 36px 32px 56px;
+      }
+
+      .screen-heading {
+        font-size: clamp(1.9rem, 2.6vw, 2.35rem);
+      }
+
+      .screen-lead {
+        font-size: 1.12rem;
+        margin-bottom: 24px;
+      }
+
+      /* Home Screen: two-column arrangement */
+      .home-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+        column-gap: 28px;
+        row-gap: 16px;
+        align-items: start;
+      }
+
+      .home-layout .hero-card {
+        display: contents;
+      }
+
+      .hero-summary {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-top: 6px solid var(--primary);
+        border-radius: var(--radius);
+        padding: 36px 34px;
+        box-shadow: var(--shadow);
+        height: 100%;
+      }
+
+      .hero-summary .date-line {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      .hero-summary .part-pill {
+        font-size: 1.1rem;
+        margin-bottom: 18px;
+      }
+
+      .hero-summary .hero-title {
+        font-size: clamp(2.25rem, 3.2vw, 2.85rem);
+        line-height: 1.16;
+        margin-bottom: 14px;
+      }
+
+      .hero-summary .hero-subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 0;
+      }
+
+      .hero-summary .hero-spacer {
+        height: 0;
+      }
+
+      .hero-actions {
+        grid-column: 2;
+        grid-row: 1;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        padding: 28px 26px;
+        box-shadow: var(--shadow);
+      }
+
+      .home-layout .next-lesson-bar {
+        grid-column: 2;
+        grid-row: 2;
+        margin-top: 0;
+        padding: 16px 22px;
+        text-align: left;
+        font-size: 1.05rem;
+      }
+
+      /* All Lessons: 2-column grid from 900px to 1099px */
+      .chapter-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .chapter-list li {
+        display: flex;
+      }
+
+      .chapter-btn {
+        height: 100%;
+        align-items: flex-start;
+        padding: 20px 18px;
+      }
+
+      .chapter-btn .chevron {
+        align-self: center;
+      }
+
+      /* Chapter Parts: 2x2 grid */
+      .parts-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .part-card {
+        display: flex;
+        flex-direction: column;
+        padding: 24px 22px;
+      }
+
+      .part-card .btn-row {
+        margin-top: auto;
+      }
+
+      /* Teach Pack: main flow on left, sticky sidebar on right */
+      .teach-header {
+        padding: 26px 28px;
+        margin-bottom: 24px;
+      }
+
+      .teach-title {
+        font-size: clamp(1.85rem, 2.5vw, 2.3rem);
+      }
+
+      .teach-sections {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      .teach-main,
+      .teach-sidebar {
+        gap: 20px;
+      }
+
+      .teach-sidebar {
+        position: sticky;
+        top: 94px;
+      }
+
+      .teach-sidebar .tp-section {
+        padding: 22px 22px;
+      }
+
+      .teach-sidebar .tp-quote-card {
+        padding: 26px 24px;
+      }
+
+      .teach-sidebar .quote-text {
+        font-size: clamp(1.45rem, 2vw, 1.75rem);
+      }
+    }
+
+    /* All Lessons: 3-column grid at 1100px and wider */
+    @media (min-width: 1100px) {
+      .chapter-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
     @media print {
       body {
         background: #FFFFFF;
@@ -725,6 +936,15 @@
       .back-btn,
       .btn {
         display: none !important;
+      }
+
+      .teach-sections,
+      .home-layout {
+        display: block;
+      }
+
+      .teach-sidebar {
+        position: static;
       }
 
       .card,
@@ -1073,20 +1293,26 @@
           : '<div class="hero-spacer"></div>';
 
         appEl.innerHTML =
-          '<section class="card hero-card" aria-labelledby="today-lesson-heading">' +
-            '<p class="date-line">' + escapeHtml(formatLongDate(today)) + '</p>' +
-            '<div class="part-pill">Part ' + current.part + ' of 4</div>' +
-            '<h1 class="hero-title" id="today-lesson-heading">Chapter ' + chapter.number + ' — ' + escapeHtml(chapter.title) + '</h1>' +
-            subtitleHtml +
-            '<div class="btn-stack">' +
-              teachButtonHtml +
-              '<a class="btn btn-primary" href="' + escapeHtml(getChapterUrl(chapter)) + '" target="_blank" rel="noopener noreferrer">' +
-                ICONS.book +
-                '<span>Open in Gospel Library</span>' +
-              '</a>' +
-            '</div>' +
-          '</section>' +
-          '<p class="next-lesson-bar">Next lesson: <strong>Chapter ' + next.chapter + ', Part ' + next.part + '</strong></p>';
+          '<div class="home-layout">' +
+            '<section class="card hero-card" aria-labelledby="today-lesson-heading">' +
+              '<div class="hero-summary">' +
+                '<p class="date-line">' + escapeHtml(formatLongDate(today)) + '</p>' +
+                '<div class="part-pill">Part ' + current.part + ' of 4</div>' +
+                '<h1 class="hero-title" id="today-lesson-heading">Chapter ' + chapter.number + ' — ' + escapeHtml(chapter.title) + '</h1>' +
+                subtitleHtml +
+              '</div>' +
+              '<div class="hero-actions">' +
+                '<div class="btn-stack">' +
+                  teachButtonHtml +
+                  '<a class="btn btn-primary" href="' + escapeHtml(getChapterUrl(chapter)) + '" target="_blank" rel="noopener noreferrer">' +
+                    ICONS.book +
+                    '<span>Open in Gospel Library</span>' +
+                  '</a>' +
+                '</div>' +
+              '</div>' +
+            '</section>' +
+            '<p class="next-lesson-bar">Next lesson: <strong>Chapter ' + next.chapter + ', Part ' + next.part + '</strong></p>' +
+          '</div>';
 
         lastNonTeachRoute = "home";
       }
@@ -1222,35 +1448,39 @@
             '<h1 class="teach-title">' + escapeHtml(pack.title) + '</h1>' +
           '</header>' +
           '<div class="teach-sections">' +
-            '<section class="tp-section" aria-labelledby="sec-opener">' +
-              '<h2 class="tp-label" id="sec-opener">Opener</h2>' +
-              '<p class="tp-body">' + escapeHtml(pack.opener) + '</p>' +
-            '</section>' +
-            '<section class="tp-section" aria-labelledby="sec-questions">' +
-              '<h2 class="tp-label" id="sec-questions">Discussion Questions</h2>' +
-              '<ol class="question-list">' + questionsHtml + '</ol>' +
-            '</section>' +
-            '<section class="tp-section" aria-labelledby="sec-scriptures">' +
-              '<h2 class="tp-label" id="sec-scriptures">Key Scriptures</h2>' +
-              '<ul class="scripture-list">' + scripturesHtml + '</ul>' +
-            '</section>' +
-            '<section class="tp-section tp-quote-card" aria-labelledby="sec-quote">' +
-              '<h2 class="tp-label" id="sec-quote">Quote Card</h2>' +
-              '<blockquote class="quote-text">' + escapeHtml(pack.quote.text) + '</blockquote>' +
-              '<p class="quote-attr">' + escapeHtml(pack.quote.attribution) + '</p>' +
-            '</section>' +
-            '<section class="tp-section" aria-labelledby="sec-video">' +
-              '<h2 class="tp-label" id="sec-video">Video Pick</h2>' +
-              '<p class="video-title">' + escapeHtml(pack.video.title) + '</p>' +
-              '<a class="btn btn-primary video-btn" href="' + escapeHtml(pack.video.url) + '" target="_blank" rel="noopener noreferrer">' +
-                ICONS.play +
-                '<span>' + escapeHtml(pack.video.buttonText || "Open on ChurchofJesusChrist.org") + '</span>' +
-              '</a>' +
-            '</section>' +
-            '<section class="tp-section tp-challenge" aria-labelledby="sec-challenge">' +
-              '<h2 class="tp-label" id="sec-challenge">Weekly Challenge</h2>' +
-              '<p class="tp-body">' + escapeHtml(pack.challenge) + '</p>' +
-            '</section>' +
+            '<div class="teach-main">' +
+              '<section class="tp-section" aria-labelledby="sec-opener">' +
+                '<h2 class="tp-label" id="sec-opener">Opener</h2>' +
+                '<p class="tp-body">' + escapeHtml(pack.opener) + '</p>' +
+              '</section>' +
+              '<section class="tp-section" aria-labelledby="sec-questions">' +
+                '<h2 class="tp-label" id="sec-questions">Discussion Questions</h2>' +
+                '<ol class="question-list">' + questionsHtml + '</ol>' +
+              '</section>' +
+              '<section class="tp-section" aria-labelledby="sec-scriptures">' +
+                '<h2 class="tp-label" id="sec-scriptures">Key Scriptures</h2>' +
+                '<ul class="scripture-list">' + scripturesHtml + '</ul>' +
+              '</section>' +
+            '</div>' +
+            '<aside class="teach-sidebar" aria-label="Quote, video, and weekly challenge">' +
+              '<section class="tp-section tp-quote-card" aria-labelledby="sec-quote">' +
+                '<h2 class="tp-label" id="sec-quote">Quote Card</h2>' +
+                '<blockquote class="quote-text">' + escapeHtml(pack.quote.text) + '</blockquote>' +
+                '<p class="quote-attr">' + escapeHtml(pack.quote.attribution) + '</p>' +
+              '</section>' +
+              '<section class="tp-section" aria-labelledby="sec-video">' +
+                '<h2 class="tp-label" id="sec-video">Video Pick</h2>' +
+                '<p class="video-title">' + escapeHtml(pack.video.title) + '</p>' +
+                '<a class="btn btn-primary video-btn" href="' + escapeHtml(pack.video.url) + '" target="_blank" rel="noopener noreferrer">' +
+                  ICONS.play +
+                  '<span>' + escapeHtml(pack.video.buttonText || "Open on ChurchofJesusChrist.org") + '</span>' +
+                '</a>' +
+              '</section>' +
+              '<section class="tp-section tp-challenge" aria-labelledby="sec-challenge">' +
+                '<h2 class="tp-label" id="sec-challenge">Weekly Challenge</h2>' +
+                '<p class="tp-body">' + escapeHtml(pack.challenge) + '</p>' +
+              '</section>' +
+            '</aside>' +
           '</div>';
       }
 
